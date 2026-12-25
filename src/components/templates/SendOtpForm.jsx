@@ -1,7 +1,7 @@
 import React from "react";
 import {  toast } from "react-toastify";
 
-import { sendOtp } from "../../services/auth";
+import { sendOtp } from "services/auth";
 
 function SendOtpForm({ mobile, setMobile, setStep }) {
   const submitHandler = async (event) => {

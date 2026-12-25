@@ -1,14 +1,14 @@
 import { ToastContainer } from "react-toastify";
 
-import AuthPage from "./pages/AuthPage";
+import { BrowserRouter } from "react-router-dom";
+
+import Router from "router/Router";
 
 function App() {
   return (
-    <>
-      <h1>Marketo App</h1>
-      <AuthPage />
-      <ToastContainer />
-    </>
+    <BrowserRouter>
+      <Router />
+    </BrowserRouter>
   );
 }
 
