@@ -10,7 +10,7 @@ function SendOtpForm({ mobile, setMobile, setStep }) {
     if (mobile.length !== 11) return;
 
     const { response, error } = await sendOtp(mobile);
-    
+    console.log({response, error})
     if (response) {
       toast.success(response.data.message, {
         position: "top-center",

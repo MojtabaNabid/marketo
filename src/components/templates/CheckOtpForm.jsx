@@ -3,20 +3,32 @@ import React from "react";
 import { toast } from "react-toastify";
 
 import { checkOtp } from "../../services/auth";
+import { setCookie } from "../../utils/cookie";
 
 function CheckOtpForm({ code, setCode, setStep, mobile }) {
   const submitHandler = async (event) => {
     event.preventDefault();
-    const response = await checkOtp(code, mobile);
-    const {
-      response: { data },
-    } = response;
+
+    if (code.length !== 5) return;
+
+    const { response, error } = await checkOtp(mobile, code);
+
+    // const {
+    //   response: { data },
+    // } = response;
 
     console.log({ code, mobile, response });
 
     if (response) {
-      toast.success(data.message);
+      toast.success(response.data.message, {
+        position: "top-center",
+      });
+      setCookie(response.data);
     }
+    if (error)
+      toast.error(error.response.data.message, {
+        position: "top-center",
+      });
   };
   return (
     <form onSubmit={submitHandler}>

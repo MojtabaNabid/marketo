@@ -11,7 +11,7 @@ const sendOtp = async (mobile) => {
   }
 };
 
-const checkOtp = async (code, mobile) => {
+const checkOtp = async (mobile, code) => {
   try {
     const response = await api.post("auth/check-otp", {
       code,
