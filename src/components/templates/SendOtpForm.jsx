@@ -1,7 +1,8 @@
-import React from "react";
 import {  toast } from "react-toastify";
 
 import { sendOtp } from "services/auth";
+
+import styles from "./SendOtpForm.module.css"
 
 function SendOtpForm({ mobile, setMobile, setStep }) {
   const submitHandler = async (event) => {
@@ -25,7 +26,7 @@ function SendOtpForm({ mobile, setMobile, setStep }) {
   };
 
   return (
-    <form onSubmit={submitHandler}>
+    <form onSubmit={submitHandler} className={styles.form}>
       <p>Login Form</p>
       <span>
         To access Marketo's features, please enter your mobile number. A

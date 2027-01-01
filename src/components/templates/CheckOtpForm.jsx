@@ -1,12 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
-import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-
 import { toast } from "react-toastify";
+
 
 import { checkOtp } from "services/auth";
 import { getProfile } from "services/user";
 import { setCookie } from "utils/cookie";
+
+import styles from "./CheckOtpForm.module.css"
 
 function CheckOtpForm({ code, setCode, setStep, mobile }) {
   const navigate = useNavigate();
@@ -39,7 +40,7 @@ function CheckOtpForm({ code, setCode, setStep, mobile }) {
       });
   };
   return (
-    <form onSubmit={submitHandler}>
+    <form onSubmit={submitHandler} className={styles.form}>
       <p>Verify Your Mobile Number</p>
       <span>
         Enter the verification code sent to your mobile number {mobile} via SMS.
@@ -53,7 +54,7 @@ function CheckOtpForm({ code, setCode, setStep, mobile }) {
         onChange={(e) => setCode(e.target.value)}
       />
       <button type="submit">Enter</button>
-      <button onClick={() => setStep(1)}>Change Mobile Number</button>
+      <button onClick={() => setStep(1)} className={styles.backButton}>Change Mobile Number</button>
     </form>
   );
 }
