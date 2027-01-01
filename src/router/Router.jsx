@@ -7,27 +7,30 @@ import AuthPage from "pages/AuthPage";
 import DashboardPage from "pages/DashboardPage";
 import HomePage from "pages/HomePage";
 import { getProfile } from "services/user";
-import { toast } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
 
 function Router() {
-  const { data, isLoading, error } = useQuery(["profile"], getProfile);
+  const { data, isLoading, error } = useQuery({queryKey: ["profile"], queryFn: getProfile});
   console.log({ data, isLoading, error });
 
   if (isLoading) return <h1>Loading...</h1>;
 
-  if (error)
-    toast.error(error.response.data.message, {
-      position: "top-center",
-    });
+  // if (error)
+  //   toast.error(error?.response?.data?.message ?? "Something went Wrong!!", {
+  //     position: "top-center",
+  //   });
 
   return (
-    <Routes>
-      <Route index element={<HomePage />} />
-      <Route path="/dashboard" element={<DashboardPage />} />
-      <Route path="/auth" element={<AuthPage />} />
-      <Route path="/admin" element={<AdminPage />} />
-      <Route path="/*" element={<PageNotFound />} />
-    </Routes>
+    <>
+      <Routes>
+        <Route index element={<HomePage />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/auth" element={<AuthPage />} />
+        <Route path="/admin" element={<AdminPage />} />
+        <Route path="/*" element={<PageNotFound />} />
+      </Routes>
+      <ToastContainer />
+    </>
   );
 }
 

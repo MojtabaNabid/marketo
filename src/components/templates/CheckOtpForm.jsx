@@ -1,11 +1,17 @@
-import React from "react";
+import { useQuery } from "@tanstack/react-query";
+import React, { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { toast } from "react-toastify";
 
 import { checkOtp } from "services/auth";
-import { setCookie } from "src/utils/cookie";
+import { getProfile } from "services/user";
+import { setCookie } from "utils/cookie";
 
 function CheckOtpForm({ code, setCode, setStep, mobile }) {
+  const navigate = useNavigate();
+  const { refetch } = useQuery({ queryKey: ["profile"], queryFn: getProfile });
+
   const submitHandler = async (event) => {
     event.preventDefault();
 
@@ -17,16 +23,18 @@ function CheckOtpForm({ code, setCode, setStep, mobile }) {
     //   response: { data },
     // } = response;
 
-    console.log({ code, mobile, response });
+    // console.log({ code, mobile, response });
 
     if (response) {
-      toast.success(response.data.message, {
+      toast.success(response?.data?.message, {
         position: "top-center",
       });
       setCookie(response.data);
+      navigate("/");
+      refetch();
     }
     if (error)
-      toast.error(error.response.data.message, {
+      toast.error(error?.response?.data?.message ?? error.message, {
         position: "top-center",
       });
   };
